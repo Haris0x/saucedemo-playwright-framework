@@ -22,6 +22,7 @@ Open `.env` and set `SAUCE_PASSWORD` to the password shown on the site's login p
 | `npm run test:smoke` | Tests tagged `@smoke` |
 | `npm run report` | Opens the last HTML report |
 | `npm run typecheck` | TypeScript check |
+| `npm run lint` | ESLint: no hard waits, no missing `await`, no locators in specs |
 
 ## Structure
 
