@@ -9,7 +9,7 @@ export default defineConfig<TestOptions>({
   fullyParallel: true,
   forbidOnly: env.isCI,
   retries: env.isCI ? 1 : 0,
-  workers: env.isCI ? 2 : undefined,
+  workers: 1,
   reporter: [
     ['list'],
     ['html', { open: 'never' }],
