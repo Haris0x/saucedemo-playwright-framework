@@ -1,5 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import type { Customer } from '../data/checkout';
+import { parsePrice } from '../support/price';
 
 export class CheckoutPage {
   readonly error: Locator;
@@ -44,7 +45,6 @@ export class CheckoutPage {
   }
 
   async amount(label: Locator): Promise<number> {
-    const text = await label.innerText();
-    return Number(text.split('$')[1]);
+    return parsePrice(await label.innerText());
   }
 }
