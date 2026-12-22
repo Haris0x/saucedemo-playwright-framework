@@ -1,11 +1,8 @@
-import { env, STORAGE_STATE } from '../src/config/env';
-import { users } from '../src/data/users';
-import { expect, test as setup } from '../src/fixtures/test';
+import { sessionPath } from '../src/config/env';
+import { test as setup } from '../src/fixtures/test';
+import { signInAndSave } from '../src/support/session';
 
-// Signs in once and saves the session for the tests that start logged in.
-setup('authenticate as standard user', async ({ page, loginPage }) => {
-  await loginPage.goto();
-  await loginPage.login(users.standard, env.password);
-  await expect(page).toHaveURL(/inventory\.html/);
-  await page.context().storageState({ path: STORAGE_STATE });
+// Runs once per user. The user comes from the setup project in playwright.config.ts.
+setup('sign in and save the session', async ({ browser, user }) => {
+  await signInAndSave(browser, user, sessionPath(user));
 });

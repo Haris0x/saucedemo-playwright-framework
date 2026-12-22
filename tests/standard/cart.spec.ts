@@ -1,5 +1,5 @@
-import { products } from '../src/data/products';
-import { expect, test } from '../src/fixtures/test';
+import { products } from '../../src/data/products';
+import { expect, test } from '../../src/fixtures/test';
 
 const { backpack, bikeLight } = products;
 

@@ -1,9 +1,17 @@
 import path from 'node:path';
 import dotenv from 'dotenv';
+import type { Username } from '../data/users';
 
-dotenv.config({ path: path.resolve(__dirname, '../../.env'), quiet: true });
+const root = path.resolve(__dirname, '../..');
 
-export const STORAGE_STATE = path.resolve(__dirname, '../../.auth/standard-user.json');
+dotenv.config({ path: path.join(root, '.env'), quiet: true });
+
+/** The attribute that getByTestId looks for on the site. */
+export const TEST_ID_ATTRIBUTE = 'data-test';
+
+export function sessionPath(user: Username): string {
+  return path.join(root, '.auth', `${user}.json`);
+}
 
 export const env = {
   baseUrl: process.env.BASE_URL || 'https://www.saucedemo.com',

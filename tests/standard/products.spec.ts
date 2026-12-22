@@ -1,4 +1,4 @@
-import { expect, test } from '../src/fixtures/test';
+import { expect, test } from '../../src/fixtures/test';
 
 test.describe('Products', () => {
   test.beforeEach(async ({ inventoryPage }) => {

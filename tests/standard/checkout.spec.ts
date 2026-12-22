@@ -1,6 +1,6 @@
-import { customer, missingFieldCases } from '../src/data/checkout';
-import { products } from '../src/data/products';
-import { expect, test } from '../src/fixtures/test';
+import { customer, missingFieldCases } from '../../src/data/checkout';
+import { products } from '../../src/data/products';
+import { expect, test } from '../../src/fixtures/test';
 
 const { backpack, bikeLight } = products;
 

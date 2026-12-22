@@ -1,6 +1,6 @@
-import { env } from '../src/config/env';
-import { users } from '../src/data/users';
-import { expect, test } from '../src/fixtures/test';
+import { env } from '../../src/config/env';
+import { users } from '../../src/data/users';
+import { expect, test } from '../../src/fixtures/test';
 
 // These tests start signed out.
 test.use({ storageState: { cookies: [], origins: [] } });
