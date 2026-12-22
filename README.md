@@ -42,6 +42,11 @@ Open `.env` and set `SAUCE_PASSWORD` to the password shown on the site's login p
 - **Config:** URL and password come from `.env`, which is not committed.
 - **Reporting:** HTML and JUnit reports; trace, screenshot and video kept on failure.
 
+## CI
+
+GitHub Actions runs lint, the type check and all tests on every push, and keeps the HTML report.
+It needs a repository secret named `SAUCE_PASSWORD` (Settings > Secrets and variables > Actions).
+
 ## Coverage
 
 The full test case list is in [docs/TEST_CASES.md](docs/TEST_CASES.md).
