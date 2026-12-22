@@ -4,8 +4,8 @@ export type SortOption = 'az' | 'za' | 'lohi' | 'hilo';
 
 export class InventoryPage {
   readonly itemNames: Locator;
+  readonly itemPrices: Locator;
   private readonly items: Locator;
-  private readonly itemPrices: Locator;
   private readonly sortSelect: Locator;
 
   constructor(private readonly page: Page) {
@@ -29,15 +29,6 @@ export class InventoryPage {
 
   async sortBy(option: SortOption): Promise<void> {
     await this.sortSelect.selectOption(option);
-  }
-
-  async names(): Promise<string[]> {
-    return this.itemNames.allTextContents();
-  }
-
-  async prices(): Promise<number[]> {
-    const texts = await this.itemPrices.allTextContents();
-    return texts.map((text) => Number(text.replace('$', '')));
   }
 
   private item(productName: string): Locator {

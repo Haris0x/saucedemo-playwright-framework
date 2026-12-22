@@ -1,3 +1,4 @@
+import { namesSorted, pricesSorted } from '../../src/data/products';
 import { expect, test } from '../../src/fixtures/test';
 
 test.describe('Products', () => {
@@ -9,26 +10,25 @@ test.describe('Products', () => {
     await expect(inventoryPage.itemNames).toHaveCount(6);
   });
 
-  for (const { option, label, descending } of [
-    { option: 'az', label: 'A to Z', descending: false },
-    { option: 'za', label: 'Z to A', descending: true },
-  ] as const) {
-    test(`sorts by name ${label}`, async ({ inventoryPage }) => {
-      await inventoryPage.sortBy(option);
-      const names = await inventoryPage.names();
-      const expected = [...names].sort((a, b) => a.localeCompare(b));
-      expect(names).toEqual(descending ? expected.reverse() : expected);
-    });
-  }
+  test('TC_STD_09 sorts by name A to Z', async ({ inventoryPage }) => {
+    await inventoryPage.sortBy('za');
+    await expect(inventoryPage.itemNames).toHaveText(namesSorted('descending'));
+    await inventoryPage.sortBy('az');
+    await expect(inventoryPage.itemNames).toHaveText(namesSorted('ascending'));
+  });
 
-  for (const { option, label, descending } of [
-    { option: 'lohi', label: 'low to high', descending: false },
-    { option: 'hilo', label: 'high to low', descending: true },
-  ] as const) {
-    test(`sorts by price ${label}`, async ({ inventoryPage }) => {
-      await inventoryPage.sortBy(option);
-      const prices = await inventoryPage.prices();
-      expect(prices).toEqual([...prices].sort((a, b) => (descending ? b - a : a - b)));
-    });
-  }
+  test('TC_STD_10 sorts by name Z to A', async ({ inventoryPage }) => {
+    await inventoryPage.sortBy('za');
+    await expect(inventoryPage.itemNames).toHaveText(namesSorted('descending'));
+  });
+
+  test('TC_STD_11 sorts by price low to high', async ({ inventoryPage }) => {
+    await inventoryPage.sortBy('lohi');
+    await expect(inventoryPage.itemPrices).toHaveText(pricesSorted('ascending'));
+  });
+
+  test('TC_STD_12 sorts by price high to low', async ({ inventoryPage }) => {
+    await inventoryPage.sortBy('hilo');
+    await expect(inventoryPage.itemPrices).toHaveText(pricesSorted('descending'));
+  });
 });
