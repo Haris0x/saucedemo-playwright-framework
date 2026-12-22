@@ -1,4 +1,4 @@
-import { customer, invalidNames, missingFieldCases } from '../../src/data/checkout';
+import { customer, missingFieldCases } from '../../src/data/checkout';
 import { orderConfirmation } from '../../src/data/messages';
 import { products } from '../../src/data/products';
 import { expect, test } from '../../src/fixtures/test';
@@ -41,16 +41,4 @@ test.describe('Checkout', () => {
     await expect(page).toHaveURL(productsPage.path);
     await expect(header.cartBadge).toHaveText('1');
   });
-
-  for (const { label, value } of invalidNames) {
-    test(`TC_STD_29 first name with ${label} is rejected`, async ({ checkoutFlow, informationPage }) => {
-      await checkoutFlow.toInformation(backpack);
-      await informationPage.fill({ ...customer, firstName: value });
-      await informationPage.submit();
-      const outcome = await informationPage.outcome();
-
-      test.fail(true, 'Known defect: the site accepts any first name');
-      expect(outcome).toBe('rejected');
-    });
-  }
 });

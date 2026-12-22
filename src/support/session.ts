@@ -8,6 +8,17 @@ export const SESSION_COOKIE = 'session-username';
 
 type StorageState = Awaited<ReturnType<BrowserContext['storageState']>>;
 
+/** Ends the session as the site does after 10 minutes: the cookie is gone. */
+export async function expireSession(context: BrowserContext): Promise<void> {
+  await context.clearCookies({ name: SESSION_COOKIE });
+}
+
+export async function sessionSecondsLeft(context: BrowserContext): Promise<number> {
+  const cookie = (await context.cookies()).find(({ name }) => name === SESSION_COOKIE);
+  if (!cookie) throw new Error('There is no session cookie');
+  return cookie.expires - Date.now() / 1000;
+}
+
 /** Signs in through the login page and saves cookies and localStorage to a file. */
 export async function signInAndSave(browser: Browser, user: Username, file: string): Promise<void> {
   // A renewal runs before Playwright applies testIdAttribute from the config.
