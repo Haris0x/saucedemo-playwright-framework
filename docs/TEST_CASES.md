@@ -1,6 +1,6 @@
 # SauceDemo test cases
 
-82 test cases for the six saucedemo users: standard 35, locked out 6, problem 13, performance 8, error 9, visual 11.
+87 test cases for the six saucedemo users: standard 40, locked out 6, problem 13, performance 8, error 9, visual 11.
 
 Expected results come from the site's public code, read on 2026-12-22.
 
@@ -64,6 +64,11 @@ Expected results come from the site's public code, read on 2026-12-22.
 | TC_STD_33 | `standard_user` | Login | Session is set to last 10 minutes | 1. Open the login page<br>2. Enter the username<br>3. Enter the password<br>4. Click Login<br>5. Read the expiry time of the `session-username` cookie | `standard_user` / PW | [Works] Cookie expires 10 minutes after login | Medium |
 | TC_STD_34 | `standard_user` | Login | Expired session returns to login | 1. Let the session expire<br>2. Refresh the Products page | `standard_user` / PW | [Works] Login page shows "Epic sadface: You can only access '/inventory.html' when you are logged in." | High |
 | TC_STD_35 | `standard_user` | Checkout | Session expires during checkout | 1. Add the Backpack<br>2. Open the cart<br>3. Click Checkout<br>4. Enter the First Name<br>5. Enter the Last Name<br>6. Enter the Zip<br>7. Let the session expire<br>8. Click Continue | CD | [Works] Login page shows the same message for `/checkout-step-two.html` | Medium |
+| TC_STD_36 | `standard_user` | Login | Wrong username rejected | 1. Open the login page<br>2. Enter the username<br>3. Enter the password<br>4. Click Login | `unknown_user` / PW | [Works] Error: "Epic sadface: Username and password do not match any user in this service" | High |
+| TC_STD_37 | `standard_user` | Login | Wrong username and password rejected | 1. Open the login page<br>2. Enter the username<br>3. Enter the password<br>4. Click Login | `unknown_user` / `wrong_pass` | [Works] Error: "Epic sadface: Username and password do not match any user in this service" | High |
+| TC_STD_38 | `standard_user` | Login | Password without a username rejected | 1. Open the login page<br>2. Enter the password<br>3. Click Login | empty / PW | [Works] Error: "Epic sadface: Username is required" | Medium |
+| TC_STD_39 | `standard_user` | Login | Username in the wrong case rejected | 1. Open the login page<br>2. Enter the username<br>3. Enter the password<br>4. Click Login | `STANDARD_USER` / PW | [Works] Error: "Epic sadface: Username and password do not match any user in this service" | Medium |
+| TC_STD_40 | `standard_user` | Login | Username with a space rejected (run for a space before and after) | 1. Open the login page<br>2. Enter the username<br>3. Enter the password<br>4. Click Login | `standard_user` with a space before or after it / PW | [Works] Error: "Epic sadface: Username and password do not match any user in this service" | Low |
 
 **Notes on cases 26 to 35**
 

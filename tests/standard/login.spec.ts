@@ -37,6 +37,41 @@ test.describe('Login', () => {
     await expect(loginPage.loginButton).toBeVisible();
   });
 
+  test('TC_STD_36 wrong username is rejected', async ({ loginPage }) => {
+    await loginPage.open();
+    await loginPage.login('unknown_user', env.password);
+    await expect(loginPage.error.message).toHaveText(loginErrors.mismatch);
+  });
+
+  test('TC_STD_37 wrong username and password are rejected', async ({ loginPage }) => {
+    await loginPage.open();
+    await loginPage.login('unknown_user', 'wrong_pass');
+    await expect(loginPage.error.message).toHaveText(loginErrors.mismatch);
+  });
+
+  test('TC_STD_38 password without a username is rejected', async ({ loginPage }) => {
+    await loginPage.open();
+    await loginPage.login('', env.password);
+    await expect(loginPage.error.message).toHaveText(loginErrors.usernameRequired);
+  });
+
+  test('TC_STD_39 username in the wrong case is rejected', async ({ user, loginPage }) => {
+    await loginPage.open();
+    await loginPage.login(user.toUpperCase(), env.password);
+    await expect(loginPage.error.message).toHaveText(loginErrors.mismatch);
+  });
+
+  for (const { position, before, after } of [
+    { position: 'before', before: ' ', after: '' },
+    { position: 'after', before: '', after: ' ' },
+  ]) {
+    test(`TC_STD_40 username with a space ${position} it is rejected`, async ({ user, loginPage }) => {
+      await loginPage.open();
+      await loginPage.login(`${before}${user}${after}`, env.password);
+      await expect(loginPage.error.message).toHaveText(loginErrors.mismatch);
+    });
+  }
+
   test('TC_STD_07 logout ends the session', async ({ user, loginPage, productsPage, sideMenu }) => {
     await loginPage.open();
     await loginPage.login(user, env.password);

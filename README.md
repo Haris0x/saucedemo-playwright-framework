@@ -32,7 +32,7 @@ Open `.env` and set `SAUCE_PASSWORD` to the password shown on the site's login p
 
 ## Test cases
 
-[docs/TEST_CASES.md](docs/TEST_CASES.md) lists all 82 cases. Each test title starts with its case ID.
+[docs/TEST_CASES.md](docs/TEST_CASES.md) lists all 87 cases. Each test title starts with its case ID.
 
 Tests for `problem_user`, `performance_glitch_user`, `error_user` and `visual_user` pass when that user's intended bugs are present.
 
