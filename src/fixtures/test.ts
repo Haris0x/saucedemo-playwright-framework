@@ -30,6 +30,8 @@ interface Pages {
   overviewPage: CheckoutOverviewPage;
   completePage: CheckoutCompletePage;
   checkoutFlow: CheckoutFlow;
+  /** Uncaught page errors, such as "TypeError: ...", collected during the test. */
+  pageErrors: string[];
 }
 
 export const test = base.extend<TestOptions & Pages>({
@@ -41,6 +43,12 @@ export const test = base.extend<TestOptions & Pages>({
       await signInAndSave(browser, user, storageState);
     }
     await use(storageState);
+  },
+
+  pageErrors: async ({ page }, use) => {
+    const errors: string[] = [];
+    page.on('pageerror', ({ name, message }) => errors.push(`${name}: ${message}`));
+    await use(errors);
   },
 
   header: async ({ page }, use) => use(new Header(page)),

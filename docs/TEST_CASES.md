@@ -11,7 +11,7 @@ Expected results come from the site's public code, read on 2026-12-22.
 | `performance_glitch_user` is slow on login, page transitions and state updates | Only the Products page is slow: a fixed 5-second freeze each time it is drawn (login, refresh, sort, return to Products). Cart, details and checkout are normal. |
 | `problem_user` cannot add/remove specific items | On Products, Bolt T-Shirt, Red T-Shirt and Fleece Jacket cannot be added. Backpack, Bike Light and Onesie can be added but not removed there. Removing on the Cart page works. |
 | `problem_user` Last Name overwrites First Name | Correct, and Last Name stays empty, so checkout cannot be completed through the form. |
-| `error_user` fails on add, sort and checkout | Correct. Also, the product description fails to render, and Last Name is not validated. |
+| `error_user` fails on add, sort and checkout | Correct. Also, the product description is missing on the details page, and Last Name is not validated. |
 | `visual_user` has distorted prices | Prices on Products are random on every draw. Details, cart and checkout prices are correct. |
 
 ## Conventions for every table
@@ -41,7 +41,7 @@ Expected results come from the site's public code, read on 2026-12-22.
 | TC_STD_10 | `standard_user` | Inventory | Sort Z to A | 1. Select "Name (Z to A)" | `standard_user` / PW | [Works] Names are in descending order; Red T-Shirt is first | Medium |
 | TC_STD_11 | `standard_user` | Inventory | Sort price low to high | 1. Select "Price (low to high)" | `standard_user` / PW | [Works] Prices ascend from $7.99 to $49.99 | Medium |
 | TC_STD_12 | `standard_user` | Inventory | Sort price high to low | 1. Select "Price (high to low)" | `standard_user` / PW | [Works] Prices descend from $49.99 to $7.99 | Medium |
-| TC_STD_13 | `standard_user` | Inventory | Details match the list | 1. Click the Backpack name<br>2. Read the name and price<br>3. Click Back to products | `standard_user` / PW | [Works] Details show Sauce Labs Backpack at $29.99; step 3 returns to Products | High |
+| TC_STD_13 | `standard_user` | Inventory | Details match the list | 1. Click the Backpack name<br>2. Read the name, price and description<br>3. Click Back to products | `standard_user` / PW | [Works] Details show Sauce Labs Backpack at $29.99 with a description; step 3 returns to Products | High |
 | TC_STD_14 | `standard_user` | Cart | Add from the details page | 1. Click the Backpack name<br>2. Click Add to cart<br>3. Open the cart | `standard_user` / PW | [Works] Badge shows 1; cart lists the Backpack | Medium |
 | TC_STD_15 | `standard_user` | Cart | Badge follows add and remove | 1. Add the Backpack<br>2. Add the Bike Light<br>3. Remove the Backpack on Products | `standard_user` / PW | [Works] Badge shows 1, then 2, then 1 | High |
 | TC_STD_16 | `standard_user` | Cart | Remove on the Cart page | 1. Add the Backpack<br>2. Open the cart<br>3. Click Remove | `standard_user` / PW | [Works] Cart is empty and the badge disappears | High |
@@ -122,7 +122,7 @@ Timing runs from the click until the target page's content is visible. "Slow" me
 |---|---|---|---|---|---|---|---|
 | TC_ERR_01 | `error_user` | Login | Login works and images are correct | 1. Open the login page<br>2. Enter the username<br>3. Enter the password<br>4. Click Login<br>5. Compare the six product images | `error_user` / PW | [Works] Products page opens with six different images | High |
 | TC_ERR_02 | `error_user` | Inventory | Sorting shows an error (run for Z–A, low–high, high–low) | 1. Note the product order<br>2. Select the sort option<br>3. Read the alert<br>4. Accept the alert | `error_user` / PW | [Bug] Alert: "Sorting is broken! This error has been reported to Backtrace."; order does not change | High |
-| TC_ERR_03 | `error_user` | Inventory | Description fails to load | 1. Click the Backpack name<br>2. Read the name and price<br>3. Read the description | `error_user` / PW | [Bug] Name and price are correct; description reads "A description should be here, but it failed to render! This error has been reported to Backtrace." | Medium |
+| TC_ERR_03 | `error_user` | Inventory | Description is missing | 1. Click the Backpack name<br>2. Read the name and price<br>3. Read the description | `error_user` / PW | [Bug] Name and price are correct; the description is missing | Medium |
 | TC_ERR_04 | `error_user` | Cart | Some items fail to add (run for Bolt T-Shirt, Red T-Shirt, Fleece Jacket) | 1. Open the browser console<br>2. Click Add to cart on the item | `error_user` / PW | [Bug] Console error "Failed to add item to the cart."; no badge appears | High |
 | TC_ERR_05 | `error_user` | Cart | Items fail to remove on Products (run for Backpack, Bike Light, Onesie) | 1. Open the browser console<br>2. Click Add to cart on the item<br>3. Click Remove on the item | `error_user` / PW | [Bug] Console error "Failed to remove item from cart."; badge stays 1 | High |
 | TC_ERR_06 | `error_user` | Cart | Cart page works | 1. Add the Backpack<br>2. Open the cart<br>3. Click Continue Shopping<br>4. Open the cart<br>5. Click Remove | `error_user` / PW | [Works] Step 3 returns to Products with badge 1; step 5 empties the cart | Medium |
@@ -139,7 +139,7 @@ Positions are compared with `standard_user` at 1280 × 720.
 | TC_VIS_01 | `visual_user` | Login | Login works | 1. Open the login page<br>2. Enter the username<br>3. Enter the password<br>4. Click Login | `visual_user` / PW | [Works] Products page opens | High |
 | TC_VIS_02 | `visual_user` | UI/Performance | First product has the wrong image | 1. Look at the first product's image<br>2. Compare it with the other five | `visual_user` / PW | [Bug] First product uses the `sl-404` dog image; the others are correct | High |
 | TC_VIS_03 | `visual_user` | UI/Performance | Two product names are misaligned | 1. Check the text alignment of all six names | `visual_user` / PW | [Bug] Third and fourth names are right-aligned; the others are left-aligned | Medium |
-| TC_VIS_04 | `visual_user` | UI/Performance | Last product's button is misplaced | 1. Compare the sixth product's button position with the others | `visual_user` / PW | [Bug] Button is pushed 20px past the right edge of its container | High |
+| TC_VIS_04 | `visual_user` | UI/Performance | Last product's button is misplaced | 1. Compare the sixth product's button position with the others | `visual_user` / PW | [Bug] Button sticks out about 20px past the right edge of its product card | High |
 | TC_VIS_05 | `visual_user` | UI/Performance | Menu icon is tilted | 1. Look at the menu icon | `visual_user` / PW | [Bug] Icon is rotated by 3 degrees | Low |
 | TC_VIS_06 | `visual_user` | UI/Performance | Cart icon is misplaced | 1. Look at the cart icon's position in the header | `visual_user` / PW | [Bug] Icon sits lower and further left than for `standard_user`, and is tilted | High |
 | TC_VIS_07 | `visual_user` | UI/Performance | Checkout button is misplaced | 1. Add the Backpack<br>2. Open the cart<br>3. Look at the Checkout button's position | `visual_user` / PW | [Bug] Button is in the top-right corner, not in the cart footer | High |

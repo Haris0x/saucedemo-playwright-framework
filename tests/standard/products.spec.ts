@@ -42,6 +42,7 @@ test.describe('Products', () => {
     await detailsPage.waitUntilLoaded();
     await expect(detailsPage.item.name).toHaveText(backpack.name);
     await expect(detailsPage.item.price).toHaveText(`$${backpack.price}`);
+    await expect(detailsPage.item.description).toBeVisible();
 
     await detailsPage.backToProducts();
     await expect(page).toHaveURL(productsPage.path);
