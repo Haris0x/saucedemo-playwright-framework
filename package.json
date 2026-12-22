@@ -10,7 +10,13 @@
     "test:smoke": "playwright test --grep @smoke",
     "report": "playwright show-report",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:standard": "playwright test --project=standard",
+    "test:locked-out": "playwright test --project=locked-out",
+    "test:problem": "playwright test --project=problem",
+    "test:performance": "playwright test --project=performance",
+    "test:error": "playwright test --project=error",
+    "test:visual": "playwright test --project=visual"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
