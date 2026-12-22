@@ -1,29 +1,25 @@
-import type { Locator, Page } from '@playwright/test';
+import { ErrorBanner } from '../components/ErrorBanner';
+import { BasePage } from './BasePage';
 
-export class LoginPage {
-  readonly loginButton: Locator;
-  readonly error: Locator;
-  private readonly username: Locator;
-  private readonly password: Locator;
+export class LoginPage extends BasePage {
+  readonly path = '/';
+  readonly error = new ErrorBanner(this.page);
+  readonly loginButton = this.page.getByTestId('login-button');
+  protected readonly landmark = this.loginButton;
+  private readonly username = this.page.getByTestId('username');
+  private readonly password = this.page.getByTestId('password');
 
-  constructor(private readonly page: Page) {
-    this.username = page.getByTestId('username');
-    this.password = page.getByTestId('password');
-    this.loginButton = page.getByTestId('login-button');
-    this.error = page.getByTestId('error');
+  async enterCredentials(username: string, password: string): Promise<void> {
+    await this.username.fill(username);
+    await this.password.fill(password);
   }
 
-  async goto(): Promise<void> {
-    await this.page.goto('/');
+  async submit(): Promise<void> {
+    await this.loginButton.click();
   }
 
   async login(username: string, password: string): Promise<void> {
-    await this.username.fill(username);
-    await this.password.fill(password);
-    await this.loginButton.click();
-  }
-
-  async submitEmpty(): Promise<void> {
-    await this.loginButton.click();
+    await this.enterCredentials(username, password);
+    await this.submit();
   }
 }

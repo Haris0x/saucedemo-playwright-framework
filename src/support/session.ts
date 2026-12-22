@@ -19,7 +19,7 @@ export async function signInAndSave(browser: Browser, user: Username, file: stri
   try {
     const page = await context.newPage();
     const loginPage = new LoginPage(page);
-    await loginPage.goto();
+    await loginPage.open();
     await loginPage.login(user, env.password);
     await page.waitForURL('**/inventory.html');
     await context.storageState({ path: file });

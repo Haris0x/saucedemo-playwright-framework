@@ -1,21 +1,25 @@
-import type { Locator, Page } from '@playwright/test';
+import { ProductItem } from '../components/ProductItem';
+import type { Product } from '../data/products';
+import { BasePage } from './BasePage';
 
-export class CartPage {
-  readonly itemNames: Locator;
-  private readonly items: Locator;
-  private readonly checkoutButton: Locator;
+export class CartPage extends BasePage {
+  readonly path = '/cart.html';
+  private readonly contents = this.page.getByTestId('cart-contents-container');
+  private readonly items = this.contents.getByTestId('inventory-item');
+  readonly itemNames = this.items.getByTestId('inventory-item-name');
+  private readonly checkoutButton = this.page.getByTestId('checkout');
+  private readonly continueShoppingButton = this.page.getByTestId('continue-shopping');
+  protected readonly landmark = this.checkoutButton;
 
-  constructor(page: Page) {
-    this.items = page.getByTestId('inventory-item');
-    this.itemNames = page.getByTestId('inventory-item-name');
-    this.checkoutButton = page.getByTestId('checkout');
-  }
-
-  async remove(productName: string): Promise<void> {
-    await this.items.filter({ hasText: productName }).getByRole('button', { name: 'Remove' }).click();
+  item({ name }: Product): ProductItem {
+    return new ProductItem(this.items.filter({ has: this.page.getByText(name, { exact: true }) }));
   }
 
   async checkout(): Promise<void> {
     await this.checkoutButton.click();
+  }
+
+  async continueShopping(): Promise<void> {
+    await this.continueShoppingButton.click();
   }
 }

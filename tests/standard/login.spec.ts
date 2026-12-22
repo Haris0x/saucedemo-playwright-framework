@@ -1,45 +1,49 @@
 import { env } from '../../src/config/env';
-import { users } from '../../src/data/users';
+import { loginErrors } from '../../src/data/messages';
 import { expect, test } from '../../src/fixtures/test';
 
-// These tests start signed out.
+// These tests check signing in, so they start signed out.
 test.use({ storageState: { cookies: [], origins: [] } });
 
 test.describe('Login', () => {
-  test.beforeEach(async ({ loginPage }) => {
-    await loginPage.goto();
-  });
-
-  test('standard user can log in @smoke', async ({ page, loginPage, header }) => {
-    await loginPage.login(users.standard, env.password);
-    await expect(page).toHaveURL(/inventory\.html/);
+  test('TC_STD_01 valid login @smoke', async ({ page, user, loginPage, productsPage, header }) => {
+    await loginPage.open();
+    await loginPage.login(user, env.password);
+    await expect(page).toHaveURL(productsPage.path);
     await expect(header.title).toHaveText('Products');
   });
 
-  test('locked out user sees an error', async ({ loginPage }) => {
-    await loginPage.login(users.lockedOut, env.password);
-    await expect(loginPage.error).toContainText('locked out');
+  test('TC_STD_02 wrong password is rejected', async ({ user, loginPage }) => {
+    await loginPage.open();
+    await loginPage.login(user, 'wrong_pass');
+    await expect(loginPage.error.message).toHaveText(loginErrors.mismatch);
   });
 
-  test('wrong password is rejected', async ({ loginPage }) => {
-    await loginPage.login(users.standard, 'not-the-password');
-    await expect(loginPage.error).toContainText('do not match');
+  test('TC_STD_03 username is required', async ({ loginPage }) => {
+    await loginPage.open();
+    await loginPage.submit();
+    await expect(loginPage.error.message).toHaveText(loginErrors.usernameRequired);
   });
 
-  test('empty form asks for a username @guest', async ({ loginPage }) => {
-    await loginPage.submitEmpty();
-    await expect(loginPage.error).toContainText('Username is required');
+  test('TC_STD_04 password is required', async ({ user, loginPage }) => {
+    await loginPage.open();
+    await loginPage.login(user, '');
+    await expect(loginPage.error.message).toHaveText(loginErrors.passwordRequired);
   });
 
-  test('inventory page is blocked without a session @guest', async ({ inventoryPage, loginPage }) => {
-    await inventoryPage.goto();
-    await expect(loginPage.error).toContainText('when you are logged in');
+  test('TC_STD_05 products are blocked when signed out', async ({ loginPage, productsPage }) => {
+    await productsPage.open();
+    await expect(loginPage.error.message).toHaveText(loginErrors.notLoggedIn(productsPage.path));
     await expect(loginPage.loginButton).toBeVisible();
   });
 
-  test('user can log out', async ({ loginPage, header }) => {
-    await loginPage.login(users.standard, env.password);
-    await header.logout();
+  test('TC_STD_07 logout ends the session', async ({ user, loginPage, productsPage, sideMenu }) => {
+    await loginPage.open();
+    await loginPage.login(user, env.password);
+    await sideMenu.logout();
     await expect(loginPage.loginButton).toBeVisible();
+
+    await productsPage.open();
+    await expect(loginPage.error.message).toHaveText(loginErrors.notLoggedIn(productsPage.path));
   });
 });

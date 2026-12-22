@@ -1,10 +1,15 @@
 import { test as base } from '@playwright/test';
 import { Header } from '../components/Header';
+import { SideMenu } from '../components/SideMenu';
 import { users, type Username } from '../data/users';
+import { CheckoutFlow } from '../flows/CheckoutFlow';
 import { CartPage } from '../pages/CartPage';
-import { CheckoutPage } from '../pages/CheckoutPage';
-import { InventoryPage } from '../pages/InventoryPage';
+import { CheckoutCompletePage } from '../pages/CheckoutCompletePage';
+import { CheckoutInformationPage } from '../pages/CheckoutInformationPage';
+import { CheckoutOverviewPage } from '../pages/CheckoutOverviewPage';
 import { LoginPage } from '../pages/LoginPage';
+import { ProductDetailsPage } from '../pages/ProductDetailsPage';
+import { ProductsPage } from '../pages/ProductsPage';
 import { expiresWithin, signInAndSave } from '../support/session';
 
 const RENEW_WHEN_SECONDS_LEFT = 2 * 60;
@@ -16,10 +21,15 @@ export interface TestOptions {
 
 interface Pages {
   header: Header;
+  sideMenu: SideMenu;
   loginPage: LoginPage;
-  inventoryPage: InventoryPage;
+  productsPage: ProductsPage;
+  detailsPage: ProductDetailsPage;
   cartPage: CartPage;
-  checkoutPage: CheckoutPage;
+  informationPage: CheckoutInformationPage;
+  overviewPage: CheckoutOverviewPage;
+  completePage: CheckoutCompletePage;
+  checkoutFlow: CheckoutFlow;
 }
 
 export const test = base.extend<TestOptions & Pages>({
@@ -34,10 +44,16 @@ export const test = base.extend<TestOptions & Pages>({
   },
 
   header: async ({ page }, use) => use(new Header(page)),
+  sideMenu: async ({ page }, use) => use(new SideMenu(page)),
   loginPage: async ({ page }, use) => use(new LoginPage(page)),
-  inventoryPage: async ({ page }, use) => use(new InventoryPage(page)),
+  productsPage: async ({ page }, use) => use(new ProductsPage(page)),
+  detailsPage: async ({ page }, use) => use(new ProductDetailsPage(page)),
   cartPage: async ({ page }, use) => use(new CartPage(page)),
-  checkoutPage: async ({ page }, use) => use(new CheckoutPage(page)),
+  informationPage: async ({ page }, use) => use(new CheckoutInformationPage(page)),
+  overviewPage: async ({ page }, use) => use(new CheckoutOverviewPage(page)),
+  completePage: async ({ page }, use) => use(new CheckoutCompletePage(page)),
+  checkoutFlow: async ({ productsPage, header, cartPage, informationPage, overviewPage }, use) =>
+    use(new CheckoutFlow(productsPage, header, cartPage, informationPage, overviewPage)),
 });
 
 export { expect } from '@playwright/test';

@@ -12,8 +12,8 @@ export const invalidNames = [
   { label: 'spaces only', value: '   ' },
 ];
 
-export const missingFieldCases: { field: keyof Customer; error: string }[] = [
-  { field: 'firstName', error: 'First Name is required' },
-  { field: 'lastName', error: 'Last Name is required' },
-  { field: 'postalCode', error: 'Postal Code is required' },
+export const missingFieldCases: { id: string; field: keyof Customer; error: string }[] = [
+  { id: 'TC_STD_19', field: 'firstName', error: 'Error: First Name is required' },
+  { id: 'TC_STD_20', field: 'lastName', error: 'Error: Last Name is required' },
+  { id: 'TC_STD_21', field: 'postalCode', error: 'Error: Postal Code is required' },
 ];
