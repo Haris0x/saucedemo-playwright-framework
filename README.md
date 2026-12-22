@@ -43,4 +43,6 @@ Open `.env` and set `SAUCE_PASSWORD` to the password shown on the site's login p
 
 ## Coverage
 
+The full test case list is in [docs/TEST_CASES.md](docs/TEST_CASES.md).
+
 Login and logout, product listing and sorting, cart, and checkout including required fields.
