@@ -10,6 +10,7 @@ export class ProductsPage extends BasePage {
   protected readonly landmark = this.items.first();
   readonly itemNames = this.items.getByTestId('inventory-item-name');
   readonly itemPrices = this.items.getByTestId('inventory-item-price');
+  readonly activeSort = this.page.getByTestId('active-option');
   private readonly images = this.items.locator('img');
   private readonly sortSelect = this.page.getByTestId('product-sort-container');
 
