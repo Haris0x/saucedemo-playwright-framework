@@ -33,6 +33,12 @@ export class CheckoutPage {
     await this.continueButton.click();
   }
 
+  /** Waits until the submitted details are either rejected with an error or accepted. */
+  async outcome(): Promise<'accepted' | 'rejected'> {
+    await this.error.or(this.finishButton).first().waitFor();
+    return (await this.error.isVisible()) ? 'rejected' : 'accepted';
+  }
+
   async finish(): Promise<void> {
     await this.finishButton.click();
   }
