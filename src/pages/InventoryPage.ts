@@ -19,6 +19,10 @@ export class InventoryPage {
     await this.page.goto('/inventory.html');
   }
 
+  async waitUntilLoaded(): Promise<void> {
+    await this.items.first().waitFor();
+  }
+
   async addToCart(productName: string): Promise<void> {
     await this.item(productName).getByRole('button', { name: 'Add to cart' }).click();
   }

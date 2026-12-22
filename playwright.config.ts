@@ -25,13 +25,15 @@ export default defineConfig<TestOptions>({
   },
   projects: [
     { name: 'locked-out', testDir: './tests/locked-out', use: { user: users.lockedOut } },
-    ...userProjects.flatMap(({ name, user }) => [
+    ...userProjects.flatMap(({ name, user, timeout, expectTimeout }) => [
       { name: `setup:${name}`, testMatch: /auth\.setup\.ts/, use: { user } },
       {
         name,
         testDir: `./tests/${name}`,
         use: { user, storageState: sessionPath(user) },
         dependencies: [`setup:${name}`],
+        ...(timeout && { timeout }),
+        ...(expectTimeout && { expect: { timeout: expectTimeout } }),
       },
     ]),
   ],
