@@ -74,4 +74,4 @@ The site publishes no format rules. The rules behind cases 29, 30 and 32 are our
 
 ## CI
 
-GitHub Actions runs lint, the type check and all tests on every push, and keeps the HTML report. It needs a repository secret named `SAUCE_PASSWORD` (Settings > Secrets and variables > Actions).
+The GitHub Actions workflow runs lint, the type check and all tests, and keeps the HTML report. It is started by hand for now, from the Actions tab. It needs a repository secret named `SAUCE_PASSWORD` (Settings > Secrets and variables > Actions).
