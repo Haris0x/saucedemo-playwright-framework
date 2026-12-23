@@ -101,6 +101,14 @@ Tests run one at a time unless `PARALLEL_WORKERS` is set in `.env`:
 | JUnit file, for CI tools | `test-results/junit.xml` |
 | Trace, screenshot and video | Kept for failed tests, and shown in the HTML report |
 
+### Result of a full run
+
+This run used two workers and took 2.4 minutes. All 110 tests gave the expected result, including the 10 tests marked as expected failures for [known defects](#known-defects).
+
+![Playwright report of the full run](docs/test-report.png)
+
+The full report is in [docs/test-report](docs/test-report). GitHub shows HTML files as code, so clone or download the repository and open `docs/test-report/index.html` in a browser. The password and local folder paths are masked in it.
+
 ## Test coverage
 
 | User | Cases | Tests | What is checked |
@@ -153,7 +161,9 @@ The site publishes no format rules. The rules behind cases 29, 30 and 32 are our
 │   ├── support/           saved sessions, timing, prices, element positions
 │   ├── data/              users, products, checkout data, expected messages
 │   └── config/            environment settings and performance limits
-├── docs/TEST_CASES.md     all 87 test cases
+├── docs/
+│   ├── TEST_CASES.md      all 87 test cases
+│   └── test-report/       HTML report of a full run
 ├── playwright.config.ts
 └── eslint.config.mjs
 ```
