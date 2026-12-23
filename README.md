@@ -256,3 +256,7 @@ It is started by hand for now:
 - **Browsers:** Chromium only. Firefox and WebKit can be added as projects in `playwright.config.ts`.
 - **Parallel runs:** off by default, to keep runs steady on a shared practice site.
 - **Public site:** results depend on saucedemo.com being available and unchanged.
+
+## Use of AI
+
+This project was built with AI-assisted coding. [PROMPTS.md](PROMPTS.md) lists the tool, the prompts in summary, and the plan.
