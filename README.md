@@ -52,20 +52,21 @@ The site publishes no format rules. The rules behind cases 29, 30 and 32 are our
 
 ## Structure
 
-    src/config      environment, users per project, performance limit
+    src/config      environment, performance limits
     src/data        users, products, checkout data, messages
     src/pages       page objects, all extending BasePage
     src/components  parts used on several pages
     src/flows       steps shared by many tests
     src/support     sessions, timing, prices, positions
     src/fixtures    gives tests their page objects and session
-    tests           one folder per user, plus the sign-in setup
+    tests           one folder per user
     docs            test cases
 
 ## Design
 
 - **Page objects:** locators and actions live in `src/pages` and `src/components`. Specs contain no locators, and ESLint enforces this.
-- **Sessions:** each user signs in once and the session is saved to `.auth/<user>.json`. Tests reuse it through `storageState`. The site ends a session after 10 minutes, so a fixture renews one that is about to expire.
+- **Users:** all tests run in one Playwright project. Each spec file names its user with `test.use({ user })`; the default is `standard_user`.
+- **Sessions:** before each test, a fixture loads the user's saved session from `.auth/<user>.json` through `storageState`. It signs in only when there is no session yet, or when 2 minutes or less are left of the site's 10-minute limit. Tests that check signing in start signed out.
 - **Waits:** Playwright's auto-waiting, retrying assertions and waits for a specific condition. No fixed sleeps.
 - **Independence:** every test has its own browser context and builds its own cart, so tests can run alone and in any order.
 - **Workers:** one worker by default.

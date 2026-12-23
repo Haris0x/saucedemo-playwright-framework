@@ -2,11 +2,14 @@ import { env } from '../../src/config/env';
 import { customer } from '../../src/data/checkout';
 import { orderConfirmation } from '../../src/data/messages';
 import { namesSorted, products } from '../../src/data/products';
+import { users } from '../../src/data/users';
 import { expect, test } from '../../src/fixtures/test';
 
 // These tests pass when problem_user's intended bugs are present.
 
 const { backpack, bikeLight, boltShirt, fleeceJacket, onesie, redShirt } = products;
+
+test.use({ user: users.problem });
 
 test.describe('Problem user: login', () => {
   test.use({ storageState: { cookies: [], origins: [] } });

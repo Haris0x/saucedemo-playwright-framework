@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import { selectors, type Browser, type BrowserContext } from '@playwright/test';
-import { env, TEST_ID_ATTRIBUTE } from '../config/env';
+import { env, sessionPath, TEST_ID_ATTRIBUTE } from '../config/env';
 import type { Username } from '../data/users';
 import { LoginPage } from '../pages/LoginPage';
 
-export const SESSION_COOKIE = 'session-username';
+const SESSION_COOKIE = 'session-username';
+const RENEW_WHEN_SECONDS_LEFT = 2 * 60;
 
 type StorageState = Awaited<ReturnType<BrowserContext['storageState']>>;
 
@@ -19,9 +20,23 @@ export async function sessionSecondsLeft(context: BrowserContext): Promise<numbe
   return cookie.expires - Date.now() / 1000;
 }
 
+/**
+ * The user's saved session. Signs in only when there is none yet, or when it is about to expire,
+ * because the site ends a session after 10 minutes.
+ */
+export async function savedSession(browser: Browser, user: Username): Promise<StorageState> {
+  const file = sessionPath(user);
+  if (fs.existsSync(file)) {
+    const saved = JSON.parse(fs.readFileSync(file, 'utf8')) as StorageState;
+    const cookie = saved.cookies.find(({ name }) => name === SESSION_COOKIE);
+    if (cookie && cookie.expires - Date.now() / 1000 > RENEW_WHEN_SECONDS_LEFT) return saved;
+  }
+  return signInAndSave(browser, user, file);
+}
+
 /** Signs in through the login page and saves cookies and localStorage to a file. */
-export async function signInAndSave(browser: Browser, user: Username, file: string): Promise<void> {
-  // A renewal runs before Playwright applies testIdAttribute from the config.
+async function signInAndSave(browser: Browser, user: Username, file: string): Promise<StorageState> {
+  // This runs before Playwright applies testIdAttribute from the config.
   selectors.setTestIdAttribute(TEST_ID_ATTRIBUTE);
   const context = await browser.newContext({
     baseURL: env.baseUrl,
@@ -33,16 +48,12 @@ export async function signInAndSave(browser: Browser, user: Username, file: stri
     await loginPage.open();
     await loginPage.login(user, env.password);
     await page.waitForURL('**/inventory.html');
-    await context.storageState({ path: file });
+    // Written under another name first, so that a second worker never reads half a file.
+    const unfinished = `${file}.${process.pid}`;
+    const state = await context.storageState({ path: unfinished });
+    fs.renameSync(unfinished, file);
+    return state;
   } finally {
     await context.close();
   }
-}
-
-/** True when the saved session is missing or has less than the given time left. */
-export function expiresWithin(file: string, seconds: number): boolean {
-  if (!fs.existsSync(file)) return true;
-  const state = JSON.parse(fs.readFileSync(file, 'utf8')) as StorageState;
-  const cookie = state.cookies.find(({ name }) => name === SESSION_COOKIE);
-  return !cookie || cookie.expires - Date.now() / 1000 < seconds;
 }

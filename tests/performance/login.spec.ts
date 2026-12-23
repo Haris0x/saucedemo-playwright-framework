@@ -1,10 +1,12 @@
 import { env } from '../../src/config/env';
-import { GLITCH_DELAY_MS } from '../../src/config/performance';
+import { GLITCH_DELAY_MS, SLOW_TEST_TIMEOUT_MS } from '../../src/config/performance';
+import { users } from '../../src/data/users';
 import { expect, test } from '../../src/fixtures/test';
 import { measure } from '../../src/support/measure';
 
 // Signing in is what this test measures, so it starts signed out.
-test.use({ storageState: { cookies: [], origins: [] } });
+test.use({ user: users.performance, storageState: { cookies: [], origins: [] } });
+test.describe.configure({ timeout: SLOW_TEST_TIMEOUT_MS });
 
 test('TC_PRF_01 login is slow but succeeds', async ({ user, loginPage, productsPage }) => {
   await loginPage.open();

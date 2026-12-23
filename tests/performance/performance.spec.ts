@@ -1,13 +1,22 @@
-import { GLITCH_DELAY_MS } from '../../src/config/performance';
+import {
+  GLITCH_DELAY_MS,
+  SLOW_EXPECT_TIMEOUT_MS,
+  SLOW_TEST_TIMEOUT_MS,
+} from '../../src/config/performance';
 import { customer } from '../../src/data/checkout';
 import { orderConfirmation } from '../../src/data/messages';
 import { namesSorted, pricesSorted, products } from '../../src/data/products';
-import { expect, test } from '../../src/fixtures/test';
+import { users } from '../../src/data/users';
+import { expect as baseExpect, test } from '../../src/fixtures/test';
 import { measure } from '../../src/support/measure';
 
 // Only the Products page is slow for this user. Everything else should beat the delay.
 
 const { backpack, bikeLight } = products;
+const expect = baseExpect.configure({ timeout: SLOW_EXPECT_TIMEOUT_MS });
+
+test.use({ user: users.performance });
+test.describe.configure({ timeout: SLOW_TEST_TIMEOUT_MS });
 
 test.describe('Performance user: products', () => {
   test.beforeEach(async ({ productsPage }) => {

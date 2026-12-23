@@ -1,12 +1,15 @@
 import { env } from '../../src/config/env';
 import { customer } from '../../src/data/checkout';
 import { namesSorted, products } from '../../src/data/products';
+import { users } from '../../src/data/users';
 import { expect, test } from '../../src/fixtures/test';
 
 // These tests pass when error_user's intended errors are present.
 
 const { backpack, bikeLight, boltShirt, fleeceJacket, onesie, redShirt } = products;
 const withoutLastName = { firstName: customer.firstName, postalCode: customer.postalCode };
+
+test.use({ user: users.error });
 
 test.describe('Error user: login', () => {
   test.use({ storageState: { cookies: [], origins: [] } });

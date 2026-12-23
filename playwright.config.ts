@@ -1,10 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
-import { env, sessionPath, TEST_ID_ATTRIBUTE } from './src/config/env';
-import { userProjects } from './src/config/projects';
-import { users } from './src/data/users';
-import type { TestOptions } from './src/fixtures/test';
+import { env, TEST_ID_ATTRIBUTE } from './src/config/env';
 
-export default defineConfig<TestOptions>({
+export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   forbidOnly: env.isCI,
@@ -16,25 +13,11 @@ export default defineConfig<TestOptions>({
     ['junit', { outputFile: 'test-results/junit.xml' }],
   ],
   use: {
-    ...devices['Desktop Chrome'],
     baseURL: env.baseUrl,
     testIdAttribute: TEST_ID_ATTRIBUTE,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },
-  projects: [
-    { name: 'locked-out', testDir: './tests/locked-out', use: { user: users.lockedOut } },
-    ...userProjects.flatMap(({ name, user, timeout, expectTimeout }) => [
-      { name: `setup:${name}`, testMatch: /auth\.setup\.ts/, use: { user } },
-      {
-        name,
-        testDir: `./tests/${name}`,
-        use: { user, storageState: sessionPath(user) },
-        dependencies: [`setup:${name}`],
-        ...(timeout && { timeout }),
-        ...(expectTimeout && { expect: { timeout: expectTimeout } }),
-      },
-    ]),
-  ],
+  projects: [{ name: 'chromium', use: devices['Desktop Chrome'] }],
 });

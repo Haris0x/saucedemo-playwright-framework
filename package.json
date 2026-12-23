@@ -11,12 +11,12 @@
     "report": "playwright show-report",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test:standard": "playwright test --project=standard",
-    "test:locked-out": "playwright test --project=locked-out",
-    "test:problem": "playwright test --project=problem",
-    "test:performance": "playwright test --project=performance",
-    "test:error": "playwright test --project=error",
-    "test:visual": "playwright test --project=visual"
+    "test:standard": "playwright test tests/standard",
+    "test:locked-out": "playwright test tests/locked-out",
+    "test:problem": "playwright test tests/problem",
+    "test:performance": "playwright test tests/performance",
+    "test:error": "playwright test tests/error",
+    "test:visual": "playwright test tests/visual"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

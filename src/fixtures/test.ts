@@ -10,12 +10,10 @@ import { CheckoutOverviewPage } from '../pages/CheckoutOverviewPage';
 import { LoginPage } from '../pages/LoginPage';
 import { ProductDetailsPage } from '../pages/ProductDetailsPage';
 import { ProductsPage } from '../pages/ProductsPage';
-import { expiresWithin, signInAndSave } from '../support/session';
-
-const RENEW_WHEN_SECONDS_LEFT = 2 * 60;
+import { savedSession } from '../support/session';
 
 export interface TestOptions {
-  /** The user the current project runs as. Set in playwright.config.ts. */
+  /** The user the tests run as. A spec file sets it with test.use({ user }). */
   user: Username;
 }
 
@@ -37,13 +35,8 @@ interface Pages {
 export const test = base.extend<TestOptions & Pages>({
   user: [users.standard, { option: true }],
 
-  // The site ends a session after 10 minutes, so renew a saved one that is about to expire.
-  storageState: async ({ storageState, user, browser }, use) => {
-    if (typeof storageState === 'string' && expiresWithin(storageState, RENEW_WHEN_SECONDS_LEFT)) {
-      await signInAndSave(browser, user, storageState);
-    }
-    await use(storageState);
-  },
+  // Tests start signed in as their user, unless a spec replaces this with an empty state.
+  storageState: async ({ user, browser }, use) => use(await savedSession(browser, user)),
 
   pageErrors: async ({ page }, use) => {
     const errors: string[] = [];

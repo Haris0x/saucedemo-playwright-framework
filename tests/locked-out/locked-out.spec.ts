@@ -1,6 +1,10 @@
 import { env } from '../../src/config/env';
 import { loginErrors } from '../../src/data/messages';
+import { users } from '../../src/data/users';
 import { expect, test } from '../../src/fixtures/test';
+
+// This user can never sign in, so the tests start signed out.
+test.use({ user: users.lockedOut, storageState: { cookies: [], origins: [] } });
 
 test.describe('Locked out user', () => {
   test.beforeEach(async ({ loginPage }) => {

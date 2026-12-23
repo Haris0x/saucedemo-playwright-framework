@@ -2,12 +2,15 @@ import { env } from '../../src/config/env';
 import { customer } from '../../src/data/checkout';
 import { orderConfirmation } from '../../src/data/messages';
 import { namesSorted, products } from '../../src/data/products';
+import { users } from '../../src/data/users';
 import { expect, test } from '../../src/fixtures/test';
 
 // These tests pass when visual_user's intended layout defects are present.
 
 const { backpack, bikeLight } = products;
 const ROTATED_3_DEGREES = /^matrix\(0\.9986\d*, 0\.0523\d*,/;
+
+test.use({ user: users.visual });
 
 test.describe('Visual user: login', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
