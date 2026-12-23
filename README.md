@@ -5,7 +5,7 @@ Automated UI tests for [saucedemo.com](https://www.saucedemo.com/), a practice s
 | | |
 |---|---|
 | **Coverage** | 87 test cases, run as 110 tests, for all six users |
-| **Last full run** | 110 of 110 as expected, on 2026-12-23 |
+| **Last full run** | 110 of 110 as expected, on 2026-12-23. See the [result](#result-of-a-full-run). |
 | **Run time** | About 5 minutes with one worker, or 2 and a half with two |
 | **Browser** | Chromium |
 
@@ -103,11 +103,23 @@ Tests run one at a time unless `PARALLEL_WORKERS` is set in `.env`:
 
 ### Result of a full run
 
-This run used two workers and took 2.4 minutes. All 110 tests gave the expected result, including the 10 tests marked as expected failures for [known defects](#known-defects).
+Run on 2026-12-23 with two workers, in 2.4 minutes. All 110 tests gave the expected result.
+
+| User | Tests | As expected | Not as expected |
+|---|---|---|---|
+| `standard_user` | 49 | 49 | 0 |
+| `locked_out_user` | 6 | 6 | 0 |
+| `problem_user` | 19 | 19 | 0 |
+| `performance_glitch_user` | 10 | 10 | 0 |
+| `error_user` | 15 | 15 | 0 |
+| `visual_user` | 11 | 11 | 0 |
+| **Total** | **110** | **110** | **0** |
 
 ![Playwright report of the full run](docs/test-report.png)
 
 The full report is in [docs/test-report](docs/test-report). GitHub shows HTML files as code, so clone or download the repository and open `docs/test-report/index.html` in a browser. The password and local folder paths are masked in it.
+
+**Red crosses in the report:** 10 of the `standard_user` tests show a red cross and an error when you open them, although they count as passed. This is expected. They cover the site's [known defects](#known-defects), and each one has a "Known defect" note.
 
 ## Test coverage
 
