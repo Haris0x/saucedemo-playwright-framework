@@ -24,8 +24,12 @@ export async function sessionSecondsLeft(context: BrowserContext): Promise<numbe
  * The user's saved session. Signs in only when there is none yet, or when it is about to expire,
  * because the site ends a session after 10 minutes.
  */
-export async function savedSession(browser: Browser, user: Username): Promise<StorageState> {
-  const file = sessionPath(user);
+export async function savedSession(
+  browser: Browser,
+  user: Username,
+  worker?: number,
+): Promise<StorageState> {
+  const file = sessionPath(user, worker);
   if (fs.existsSync(file)) {
     const saved = JSON.parse(fs.readFileSync(file, 'utf8')) as StorageState;
     const cookie = saved.cookies.find(({ name }) => name === SESSION_COOKIE);
@@ -48,7 +52,7 @@ async function signInAndSave(browser: Browser, user: Username, file: string): Pr
     await loginPage.open();
     await loginPage.login(user, env.password);
     await page.waitForURL('**/inventory.html');
-    // Written under another name first, so that a second worker never reads half a file.
+    // Written under another name first, so that a second run never reads half a file.
     const unfinished = `${file}.${process.pid}`;
     const state = await context.storageState({ path: unfinished });
     fs.renameSync(unfinished, file);

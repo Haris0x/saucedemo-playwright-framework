@@ -16,7 +16,8 @@ const { backpack, bikeLight } = products;
 const expect = baseExpect.configure({ timeout: SLOW_EXPECT_TIMEOUT_MS });
 
 test.use({ user: users.performance });
-test.describe.configure({ timeout: SLOW_TEST_TIMEOUT_MS });
+// 'default' keeps this file on one worker, because parallel load would distort the timings.
+test.describe.configure({ mode: 'default', timeout: SLOW_TEST_TIMEOUT_MS });
 
 test.describe('Performance user: products', () => {
   test.beforeEach(async ({ productsPage }) => {

@@ -6,7 +6,8 @@ import { measure } from '../../src/support/measure';
 
 // Signing in is what this test measures, so it starts signed out.
 test.use({ user: users.performance, storageState: { cookies: [], origins: [] } });
-test.describe.configure({ timeout: SLOW_TEST_TIMEOUT_MS });
+// 'default' keeps this file on one worker, because parallel load would distort the timings.
+test.describe.configure({ mode: 'default', timeout: SLOW_TEST_TIMEOUT_MS });
 
 test('TC_PRF_01 login is slow but succeeds', async ({ user, loginPage, productsPage }) => {
   await loginPage.open();

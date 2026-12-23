@@ -6,7 +6,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: env.isCI,
   retries: env.isCI ? 1 : 0,
-  workers: 1,
+  workers: env.workers,
   reporter: [
     ['list'],
     ['html', { open: 'never' }],

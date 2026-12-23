@@ -36,7 +36,10 @@ export const test = base.extend<TestOptions & Pages>({
   user: [users.standard, { option: true }],
 
   // Tests start signed in as their user, unless a spec replaces this with an empty state.
-  storageState: async ({ user, browser }, use) => use(await savedSession(browser, user)),
+  storageState: async ({ user, browser }, use, { config, parallelIndex }) => {
+    const worker = config.workers > 1 ? parallelIndex : undefined;
+    await use(await savedSession(browser, user, worker));
+  },
 
   pageErrors: async ({ page }, use) => {
     const errors: string[] = [];

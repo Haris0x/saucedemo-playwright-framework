@@ -6,7 +6,7 @@ Automated UI tests for [saucedemo.com](https://www.saucedemo.com/), a practice s
 |---|---|
 | **Coverage** | 87 test cases, run as 110 tests, for all six users |
 | **Last full run** | 110 of 110 as expected, on 2026-12-23 |
-| **Run time** | About 5 minutes with one worker |
+| **Run time** | About 5 minutes with one worker, or 2 and a half with two |
 | **Browser** | Chromium |
 
 **Contents:** [Quick start](#quick-start) · [Running tests](#running-tests) · [Reports](#reports) · [Test coverage](#test-coverage) · [Known defects](#known-defects) · [Project structure](#project-structure) · [How it works](#how-it-works) · [Adding tests](#adding-tests) · [CI](#ci) · [Troubleshooting](#troubleshooting) · [Limits and next steps](#limits-and-next-steps)
@@ -46,6 +46,7 @@ This runs 8 tests in about 15 seconds.
 |---|---|---|
 | `SAUCE_PASSWORD` | Yes | The password shared by all users. Git ignores `.env`. |
 | `BASE_URL` | No | The site to test. The default is `https://www.saucedemo.com`. |
+| `PARALLEL_WORKERS` | No | How many tests run at once. Off by default. See [Parallel runs](#parallel-runs). |
 
 ## Running tests
 
@@ -62,15 +63,28 @@ This runs 8 tests in about 15 seconds.
 | `npm run test:headed` | All tests, with a visible browser |
 | `npm run test:ui` | Playwright's UI mode |
 
-**One file, one case or more workers:**
+**One file or one case:**
 
 ```bash
 npx playwright test tests/standard/checkout.spec.ts --headed
 npx playwright test --grep TC_STD_23
-npx playwright test tests/standard/checkout.spec.ts --workers=3
 ```
 
-**In VS Code:** install the **Playwright Test for VSCode** extension, open the **Testing** panel, and click the play button next to a file or test. Tick **Show browser** to watch it run.
+**In VS Code:** install the **Playwright Test for VSCode** extension, open the **Testing** panel, and click the play button next to a file or test. Tick **Show browser** to watch it run. With that ticked, the extension always uses one worker.
+
+### Parallel runs
+
+Tests run one at a time unless `PARALLEL_WORKERS` is set in `.env`:
+
+| `PARALLEL_WORKERS` | Result |
+|---|---|
+| Missing, empty, `0`, `1` or not a whole number | Off: one worker |
+| `2` or more | On: that many workers |
+
+- `fullyParallel: true` in `playwright.config.ts` lets tests from the same file run on different workers. It has no effect with one worker.
+- Each worker signs in once and keeps its own session, such as `.auth/standard_user/worker-0.json`.
+- Each `performance_glitch_user` file stays on one worker, to protect its timings.
+- For a single run, `--workers=2` on the command line does the same.
 
 **Code checks:**
 
@@ -172,9 +186,9 @@ Every page extends `BasePage` and names a **landmark**: an element that is visib
 
 All tests run in one Playwright project. A spec file names its user with `test.use({ user })`, and the default is `standard_user`.
 
-The site ends a session 10 minutes after sign-in. Before each test, a fixture chooses what to do:
+The site ends a session 10 minutes after sign-in. Before each test, a fixture looks at the user's saved session in `.auth` and chooses what to do:
 
-| Saved session in `.auth/<user>.json` | Action |
+| Saved session | Action |
 |---|---|
 | More than 2 minutes left | Use it, with no login |
 | 2 minutes or less left | Sign in again and save a new session |
@@ -240,5 +254,5 @@ It is started by hand for now:
 ## Limits and next steps
 
 - **Browsers:** Chromium only. Firefox and WebKit can be added as projects in `playwright.config.ts`.
-- **Parallel runs:** one worker by default, to keep runs steady on a shared practice site. Making parallel runs a standard option is the next step.
+- **Parallel runs:** off by default, to keep runs steady on a shared practice site.
 - **Public site:** results depend on saucedemo.com being available and unchanged.
